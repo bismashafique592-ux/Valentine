@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>You Can't Escape 😈</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background-color: black;
+  color: hotpink;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 12%;
+  font-size: 40px;
+}
+
+.container {
+  margin-top: 40px;
+  position: relative;
+  height: 300px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background-color: hotpink;
+  color: black;
+  left: 40%;
+}
+
+#noBtn {
+  background-color: pink;
+  color: black;
+  left: 55%;
+}
+
+/* Shake animation */
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(5px, -5px); }
+  50% { transform: translate(-5px, 5px); }
+  75% { transform: translate(5px, 5px); }
+  100% { transform: translate(0, 0); }
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+/* Countdown */
+#countdown {
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  font-size: 25px;
+  color: red;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: hotpink;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="countdown">10</div>
+
+<h1 id="question">Will You Be My Valentine? 🖤💖</h1>
+
+<div class="container">
+  <button id="yesBtn" onclick="love()">Yes 💕</button>
+  <button id="noBtn" onclick="moveNo()">No 😏</button>
+</div>
+
+<audio id="evilSound" src="https://www.myinstants.com/media/sounds/evil-laugh.mp3"></audio>
+
+<script>
+let noSize = 20;
+let clickCount = 0;
+let timeLeft = 10;
+
+function love() {
+  document.body.innerHTML = `
+  <h1 style="color:hotpink; margin-top:20%;">You Finally Said YES 😍❤️<br>Forever Mine 🖤💖</h1>
+  `;
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  const question = document.getElementById("question");
+  const sound = document.getElementById("evilSound");
+
+  clickCount++;
+
+  // Play sound
+  sound.play();
+
+  // Shake screen
+  document.body.classList.add("shake");
+  setTimeout(() => {
+    document.body.classList.remove("shake");
+  }, 300);
+
+  // Move No randomly
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 60 + "%";
+
+  // Make No smaller
+  noSize -= 2;
+  noBtn.style.fontSize = noSize + "px";
+
+  if (clickCount == 2) question.innerHTML = "Are you sure? 😏";
+  if (clickCount == 4) question.innerHTML = "Think again baby 😈";
+  if (clickCount == 6) question.innerHTML = "Stop tryinggg 😂";
+  if (clickCount >= 8) {
+    noBtn.style.display = "none";
+    question.innerHTML = "You Have No Choice 😌💖";
+  }
+}
+
+// Countdown
+setInterval(function() {
+  if (timeLeft > 0) {
+    timeLeft--;
+    document.getElementById("countdown").innerHTML = timeLeft;
+  }
+}, 1000);
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
